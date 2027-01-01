@@ -229,7 +229,7 @@ function LoginScreen({ onLogin }) {
                 <div className="flex items-start gap-2.5 rounded-xl bg-emerald-50 p-3.5 text-xs text-emerald-700 border border-emerald-100">
                   <ShieldCheck size={16} className="mt-0.5 shrink-0" />
                   <span>
-                    Instruksi reset password untuk username <strong>{resetUsername}</strong> telah dikirim (simulasi front-end).
+                    Instruksi reset password untuk username <strong>{resetUsername}</strong> telah dikirim.
                   </span>
                 </div>
                 <button
@@ -772,9 +772,6 @@ export default function App() {
               <b className="block truncate text-xs font-semibold text-gray-800">Toko Warbang</b>
               <p className="text-[10px] text-gray-400">Workspace Utama</p>
             </div>
-            <span className="rounded-full bg-gray-200 px-2 py-0.5 text-[10px] font-semibold text-gray-600">
-              Demo
-            </span>
           </div>
         </div>
 
@@ -1455,7 +1452,7 @@ export default function App() {
                     Menampilkan <b className="text-gray-800">{filteredItems.length}</b> dari total{' '}
                     <b className="text-gray-800">{items.length}</b> barang terdaftar
                   </span>
-                  <span>Data In-Memory · Sinkron dengan Dashboard & Monitoring</span>
+                  <span>Sinkron dengan Dashboard & Monitoring</span>
                 </footer>
               </div>
             </div>
@@ -1599,15 +1596,11 @@ export default function App() {
             </div>
           )}
 
-          {/* SOT & Batasan Footer Notice */}
+          {/* Footer */}
           <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-gray-200 pt-6 text-xs text-gray-400">
             <span>
-              <b>Toko Warbang</b> · Pengelolaan Persediaan & Pelaporan Stok (Prototipe Front-End)
+              <b>Toko Warbang</b> · Sistem Pengelolaan Persediaan & Pelaporan Stok
             </span>
-            <div className="flex items-center gap-4">
-              <span>Metode: Rapid Application Development (RAD)</span>
-              <span>Data In-Memory</span>
-            </div>
           </div>
         </main>
       </div>
