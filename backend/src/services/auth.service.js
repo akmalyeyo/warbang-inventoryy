@@ -7,6 +7,7 @@ const JWT_SECRET = process.env.JWT_SECRET || 'warbang_dev_secret_change_me';
 const verifyDemoOrBcrypt = async (username, password, passwordHash) => {
   if (passwordHash && passwordHash.includes('Placeholder')) {
     return (
+      (username === 'owner' && password === 'owner123') ||
       (username === 'admin' && password === 'warbang123') ||
       (username === 'gudang' && password === 'gudang123')
     );

@@ -149,7 +149,10 @@ function LoginScreen({ onLogin }) {
 
   const setDemoCredentials = (selectedRole) => {
     setRole(selectedRole);
-    if (selectedRole === 'Admin') {
+    if (selectedRole === 'Owner') {
+      setUsername('owner');
+      setPassword('owner123');
+    } else if (selectedRole === 'Admin') {
       setUsername('admin');
       setPassword('warbang123');
     } else {
@@ -188,7 +191,18 @@ function LoginScreen({ onLogin }) {
         </p>
 
         {/* Pill Toggle Akun Demo */}
-        <div className="mt-5 grid grid-cols-2 gap-1.5 rounded-xl bg-gray-100 p-1">
+        <div className="mt-5 grid grid-cols-3 gap-1.5 rounded-xl bg-gray-100 p-1">
+          <button
+            type="button"
+            onClick={() => setDemoCredentials('Owner')}
+            className={`rounded-lg py-2 text-xs font-semibold transition ${
+              role === 'Owner'
+                ? 'bg-white text-gray-900 shadow-xs'
+                : 'text-gray-500 hover:text-gray-800'
+            }`}
+          >
+            Owner
+          </button>
           <button
             type="button"
             onClick={() => setDemoCredentials('Admin')}
@@ -260,7 +274,8 @@ function LoginScreen({ onLogin }) {
         </form>
 
         <p className="mt-5 text-center text-[11px] text-gray-400">
-          Demo: <span className="font-mono text-gray-600">admin / warbang123</span> ·{' '}
+          Demo: <span className="font-mono text-gray-600">owner / owner123</span> ·{' '}
+          <span className="font-mono text-gray-600">admin / warbang123</span> ·{' '}
           <span className="font-mono text-gray-600">gudang / gudang123</span>
         </p>
       </div>
@@ -415,19 +430,21 @@ export default function App() {
     }
   }, [isLoggedIn]);
 
+  const isPrivileged = userRole === 'Admin' || userRole === 'Owner';
+
   // Navigasi yang diizinkan sesuai role
   const permittedNav = useMemo(() => {
     return navigationItems.filter((n) => {
-      if (userRole === 'Admin') return true;
+      if (isPrivileged) return true;
       // Petugas Gudang tidak memiliki akses ke Laporan Persediaan
       return n.id !== 'reports';
     });
-  }, [userRole]);
+  }, [isPrivileged]);
 
   // Handler navigasi halaman dengan proteksi role
   const navigateTo = (pageId) => {
-    if (userRole !== 'Admin' && pageId === 'reports') {
-      notify('Akses terbatas. Laporan persediaan khusus Administrator.', 'warning');
+    if (!isPrivileged && pageId === 'reports') {
+      notify('Akses terbatas. Laporan persediaan khusus Owner & Administrator.', 'warning');
       setActivePage('dashboard');
       return;
     }
@@ -525,8 +542,8 @@ export default function App() {
   // Simpan / Edit Barang (Modul 2)
   const handleItemSubmit = (e) => {
     e.preventDefault();
-    if (userRole !== 'Admin') {
-      notify('Hanya Administrator yang dapat mengelola data barang.', 'warning');
+    if (!isPrivileged) {
+      notify('Hanya Owner atau Administrator yang dapat mengelola data barang.', 'warning');
       return;
     }
 
@@ -590,8 +607,8 @@ export default function App() {
 
   // Konfirmasi & Eksekusi Hapus Barang (Modul 2)
   const openDeleteDialog = (item) => {
-    if (userRole !== 'Admin') {
-      notify('Hanya Administrator yang berhak menghapus data barang.', 'warning');
+    if (!isPrivileged) {
+      notify('Hanya Owner atau Administrator yang berhak menghapus data barang.', 'warning');
       return;
     }
     setItemToDelete(item);
@@ -682,8 +699,8 @@ export default function App() {
 
   // Ekspor Laporan Persediaan ke CSV (Modul 6)
   const handleExportCsv = () => {
-    if (userRole !== 'Admin') {
-      notify('Akses terbatas. Ekspor laporan hanya untuk Administrator.', 'warning');
+    if (!isPrivileged) {
+      notify('Akses terbatas. Ekspor laporan hanya untuk Owner & Administrator.', 'warning');
       return;
     }
 
@@ -868,11 +885,15 @@ export default function App() {
         <div className="m-4 border-t border-gray-100 pt-3">
           <div className="flex items-center gap-3 rounded-xl border border-gray-100 bg-gray-50/50 p-3">
             <div className="grid h-9 w-9 place-items-center rounded-full bg-gray-900 text-xs font-bold text-white shadow-sm">
-              {userRole === 'Admin' ? 'AD' : 'PG'}
+              {userRole === 'Owner' ? 'OW' : userRole === 'Admin' ? 'AD' : 'PG'}
             </div>
             <div className="min-w-0 flex-1">
               <b className="block truncate text-xs font-semibold text-gray-800">
-                {userRole === 'Admin' ? 'Administrator' : 'Petugas Gudang'}
+                {userRole === 'Owner'
+                  ? 'Pemilik Toko'
+                  : userRole === 'Admin'
+                  ? 'Administrator'
+                  : 'Petugas Gudang'}
               </b>
               <span className="block truncate text-[10px] text-gray-500">{userRole}</span>
             </div>
@@ -957,7 +978,7 @@ export default function App() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              {activePage === 'items' && userRole === 'Admin' && (
+              {activePage === 'items' && isPrivileged && (
                 <button
                   className="primary shadow-sm"
                   onClick={() => {
@@ -998,7 +1019,7 @@ export default function App() {
                 </button>
               )}
 
-              {activePage === 'reports' && userRole === 'Admin' && (
+              {activePage === 'reports' && isPrivileged && (
                 <button
                   className="primary shadow-sm"
                   onClick={handleExportCsv}
@@ -1414,7 +1435,7 @@ export default function App() {
                           <th className="px-5 py-3.5 font-semibold">Nilai Persediaan</th>
                         )}
                         <th className="px-5 py-3.5 font-semibold">Status</th>
-                        {activePage === 'items' && userRole === 'Admin' && (
+                        {activePage === 'items' && isPrivileged && (
                           <th className="px-5 py-3.5 font-semibold text-right">Aksi</th>
                         )}
                       </tr>
@@ -1451,7 +1472,7 @@ export default function App() {
                             <td className="px-5 py-4">
                               <StatusBadge status={status} />
                             </td>
-                            {activePage === 'items' && userRole === 'Admin' && (
+                            {activePage === 'items' && isPrivileged && (
                               <td className="px-5 py-4 text-right">
                                 <div className="flex items-center justify-end gap-1.5">
                                   <button

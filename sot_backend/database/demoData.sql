@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS users (
   username VARCHAR(50) NOT NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL,
   full_name VARCHAR(100) NOT NULL,
-  role ENUM('Admin', 'Petugas Gudang') NOT NULL DEFAULT 'Petugas Gudang',
+  role ENUM('Owner', 'Admin', 'Petugas Gudang') NOT NULL DEFAULT 'Petugas Gudang',
   is_active TINYINT(1) NOT NULL DEFAULT 1,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
@@ -82,7 +82,8 @@ CREATE TABLE IF NOT EXISTS transactions (
 -- Seed Users (Password demo: warbang123 & gudang123 dalam format bcrypt placeholder)
 INSERT INTO users (id, username, password_hash, full_name, role, is_active) VALUES
   (1, 'admin', '$2b$10$demoHashForWarbang123AdminAccountPlaceholder', 'Administrator', 'Admin', 1),
-  (2, 'gudang', '$2b$10$demoHashForGudang123PetugasAccountPlaceholder', 'Petugas Gudang', 'Petugas Gudang', 1)
+  (2, 'gudang', '$2b$10$demoHashForGudang123PetugasAccountPlaceholder', 'Petugas Gudang', 'Petugas Gudang', 1),
+  (3, 'owner', '$2b$10$demoHashForOwner123OwnerAccountPlaceholder', 'Pemilik Toko', 'Owner', 1)
 ON DUPLICATE KEY UPDATE
   full_name = VALUES(full_name),
   role = VALUES(role);

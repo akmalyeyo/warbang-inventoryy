@@ -7,6 +7,6 @@ const router = express.Router();
 router.use(authenticateJWT);
 
 router.get('/', transactionController.list);
-router.post('/', authorizeRoles('Admin', 'Petugas Gudang'), transactionController.create);
+router.post('/', authorizeRoles('Owner', 'Admin', 'Petugas Gudang'), transactionController.create);
 
 module.exports = router;
