@@ -96,9 +96,8 @@ function Modal({ title, onClose, children }) {
 }
 
 function LoginScreen({ onLogin }) {
-  const [username, setUsername] = useState('admin');
-  const [password, setPassword] = useState('warbang123');
-  const [role, setRole] = useState('Admin');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [showForgotPassword, setShowForgotPassword] = useState(false);
   const [resetUsername, setResetUsername] = useState('');
@@ -147,21 +146,6 @@ function LoginScreen({ onLogin }) {
     }
   };
 
-  const setDemoCredentials = (selectedRole) => {
-    setRole(selectedRole);
-    if (selectedRole === 'Owner') {
-      setUsername('owner');
-      setPassword('owner123');
-    } else if (selectedRole === 'Admin') {
-      setUsername('admin');
-      setPassword('warbang123');
-    } else {
-      setUsername('gudang');
-      setPassword('gudang123');
-    }
-    setErrorMsg('');
-  };
-
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-gray-900 p-6">
       <div className="w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl border border-white/10">
@@ -190,44 +174,7 @@ function LoginScreen({ onLogin }) {
           Masuk untuk mengelola stok dan transaksi Toko Warbang.
         </p>
 
-        {/* Pill Toggle Akun Demo */}
-        <div className="mt-5 grid grid-cols-3 gap-1.5 rounded-xl bg-gray-100 p-1">
-          <button
-            type="button"
-            onClick={() => setDemoCredentials('Owner')}
-            className={`rounded-lg py-2 text-xs font-semibold transition ${
-              role === 'Owner'
-                ? 'bg-white text-gray-900 shadow-xs'
-                : 'text-gray-500 hover:text-gray-800'
-            }`}
-          >
-            Owner
-          </button>
-          <button
-            type="button"
-            onClick={() => setDemoCredentials('Admin')}
-            className={`rounded-lg py-2 text-xs font-semibold transition ${
-              role === 'Admin'
-                ? 'bg-white text-gray-900 shadow-xs'
-                : 'text-gray-500 hover:text-gray-800'
-            }`}
-          >
-            Admin
-          </button>
-          <button
-            type="button"
-            onClick={() => setDemoCredentials('Petugas Gudang')}
-            className={`rounded-lg py-2 text-xs font-semibold transition ${
-              role === 'Petugas Gudang'
-                ? 'bg-white text-gray-900 shadow-xs'
-                : 'text-gray-500 hover:text-gray-800'
-            }`}
-          >
-            Petugas Gudang
-          </button>
-        </div>
-
-        <form className="mt-5 space-y-4" onSubmit={handleSubmit}>
+        <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
           <div>
             <label className="label">Username</label>
             <input
@@ -272,12 +219,6 @@ function LoginScreen({ onLogin }) {
             Masuk ke Sistem <ChevronRight size={16} />
           </button>
         </form>
-
-        <p className="mt-5 text-center text-[11px] text-gray-400">
-          Demo: <span className="font-mono text-gray-600">owner / owner123</span> ·{' '}
-          <span className="font-mono text-gray-600">admin / warbang123</span> ·{' '}
-          <span className="font-mono text-gray-600">gudang / gudang123</span>
-        </p>
       </div>
 
       {showForgotPassword && (
