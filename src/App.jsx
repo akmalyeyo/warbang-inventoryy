@@ -150,21 +150,16 @@ function LoginScreen({ onLogin }) {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-gray-900 p-6">
       <div className="w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl border border-white/10">
         {/* Logo & Header */}
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-slate-900 text-white shadow-sm">
-              <Warehouse size={22} />
-            </span>
-            <div>
-              <b className="text-xl tracking-tight text-gray-900">warbang.</b>
-              <p className="text-[10px] uppercase tracking-widest text-gray-400">
-                Inventory System
-              </p>
-            </div>
-          </div>
-          <span className="rounded-full bg-slate-100 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-600">
-            Workspace
+        <div className="flex items-center gap-3">
+          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-slate-900 text-white shadow-sm">
+            <Warehouse size={22} />
           </span>
+          <div>
+            <b className="text-xl tracking-tight text-gray-900">warbang.</b>
+            <p className="text-[10px] uppercase tracking-widest text-gray-400">
+              Inventory System
+            </p>
+          </div>
         </div>
 
         <h2 className="mt-6 text-2xl font-bold tracking-tight text-gray-900">
