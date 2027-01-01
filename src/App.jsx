@@ -883,10 +883,6 @@ export default function App() {
               )}
             </button>
 
-            <span className="hidden text-xs text-gray-500 md:inline-block">
-              Simulasi Front-End · In-Memory
-            </span>
-            <div className="h-4 w-px bg-gray-200 hidden md:block" />
             <div className="flex items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-xs text-gray-600">
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
               <span className="font-medium">{userRole}</span>
